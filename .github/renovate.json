@@ -5,5 +5,9 @@
   ],
   "baseBranchPatterns": [
     "next"
+  ],
+  "enabledManagers": [
+    "npm",
+    "github-actions"
   ]
 }

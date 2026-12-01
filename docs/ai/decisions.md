@@ -243,3 +243,7 @@ This is the registry of non-obvious behavioral invariants and intentional tradeo
 - Airport/dashboard aircraft visibility must be recalculated when `airportsList` is replaced, using the existing throttled `MapAircraftList.vue` update callback. Initial aircraft filtering can precede airport-state population, so recovery must not depend on a later mandatory/short update. The authorized fix is limited to this dependency; other initialization findings remain investigation-only.
 - For browser performance reviews, prioritize work proportional to live aircraft count and frame frequency: aircraft reconciliation, per-feature OpenLayers styles, smooth-movement geometry updates, and derived airport/ATC rebuilds. Ignore isolated UI getters and one-time transforms unless profiling shows they are on a hot path.
 - Treat OpenLayers `postrender` visibility sets as throttled feedback, not authoritative aircraft state; changes to this path must preserve the existing fallback behavior for off-screen aircraft and load-suspended smoothing.
+
+## Renovate
+
+- `.github/renovate.json` sets `enabledManagers` to `npm` and `github-actions` so Renovate also updates `uses:` references in workflows and composite actions. This list replaces any `enabledManagers` from the shared `VATSIM-Radar/vatsim-radar` preset, so a manager that should keep running must be listed here too. Docker managers (`dockerfile`, `docker-compose`) are intentionally not enabled yet.
